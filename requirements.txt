@@ -1,0 +1,8 @@
+flask
+flask-cors
+werkzeug
+tensorflow
+numpy
+pillow
+scikit-learn
+matplotlib

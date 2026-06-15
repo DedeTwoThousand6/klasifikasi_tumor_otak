@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan | Klasifikasi Tumor Otak AI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lottie Player -->
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- tsParticles Neural Network Background -->
+    <div id="tsparticles"></div>
+
+    <div class="layout-container">
+        <!-- Left Panel: Professional Info -->
+        <aside class="info-panel">
+            <div class="panel-inner">
+                <div class="brand">
+                    <i class="fa-solid fa-brain"></i> NeuroScan AI
+                </div>
+                <p class="tagline">Sistem Cerdas Analisis & Klasifikasi Tumor Otak berbasis Deep Learning.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="f-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="f-text">
+                            <h4>Akurasi Tinggi</h4>
+                            <p>Arsitektur Convolutional Neural Network mengekstraksi fitur mikroskopis citra.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="f-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="f-text">
+                            <h4>Real-time Processing</h4>
+                            <p>Hasil diagnosis muncul seketika menggunakan akselerasi komputasi awan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="how-to-use">
+                    <h3>Cara Penggunaan</h3>
+                    <ol>
+                        <li><span>1</span> Tarik file MRI (JPG/PNG) ke panel unggah.</li>
+                        <li><span>2</span> Tunggu AI melakukan pemindaian lapisan jaringan.</li>
+                        <li><span>3</span> Dapatkan laporan hasil klasifikasi secara komprehensif.</li>
+                    </ol>
+                </div>
+                
+                <div class="disclaimer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p>Sistem purwarupa AI ini ditujukan untuk penelitian dan tidak menggantikan diagnosis resmi profesional medis.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel: App Workspace -->
+        <main class="app-panel">
+            
+            <!-- Upload View -->
+            <div id="view-upload" class="glass-card full-height flex-center fade-in">
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg" hidden>
+                    
+                    <!-- Lottie Wrapper Clean (Tanpa border) -->
+                    <div class="lottie-wrapper-clean">
+                        <dotlottie-wc src="https://lottie.host/01e54d02-c726-4cca-a9cd-3a219af56623/35aQz5RIZ9.lottie" 
+                            style="width: 150px; height: 150px" autoplay loop></dotlottie-wc>
+                    </div>
+                    
+                    <h2>Inisialisasi Pemindai</h2>
+                    <p>Letakkan citra pemindaian MRI di sini untuk dianalisis</p>
+                    
+                    <button class="btn btn-primary btn-glow mt-4" onclick="document.getElementById('file-input').click()">
+                        <i class="fa-solid fa-folder-open"></i> Browse Image File
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analysis View -->
+            <div id="view-analysis" class="glass-card full-height hidden">
+                <div class="result-layout">
+                    
+                    <!-- Left section inside analysis: Scan Target -->
+                    <div class="scan-image-section">
+                        <div class="image-wrapper" id="image-wrapper">
+                            <img id="target-image" src="" alt="MRI Scan Target">
+                            
+                            <!-- Scanner Overlays -->
+                            <div class="scanner-overlay hidden" id="scanner-overlay">
+                                <div class="scan-line"></div>
+                                <div class="scan-grid"></div>
+                                <div class="scanning-text"><i class="fa-solid fa-spinner fa-spin"></i> Jaringan Saraf Sedang Bekerja...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="scan-controls" id="pre-scan-actions">
+                            <button class="btn btn-outline" id="btn-change">
+                                <i class="fa-solid fa-rotate-left"></i> Ubah Gambar
+                            </button>
+                            <button class="btn btn-primary btn-pulse" id="btn-start-scan">
+                                <i class="fa-solid fa-microscope"></i> Jalankan Analisis AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right section inside analysis: Result Data -->
+                    <div class="scan-data-section hidden" id="result-panel">
+                        <div class="status-indicator">
+                            <span id="status-badge" class="badge-success"><i class="fa-solid fa-check"></i> Proses Selesai</span>
+                        </div>
+                        
+                        <div class="diagnosis-block">
+                            <span class="sub-label">Hasil Klasifikasi Neural Network:</span>
+                            <h2 id="tumor-name" class="gradient-text">Nama Tumor</h2>
+                        </div>
+                        
+                        <div class="confidence-block">
+                            <div class="cf-header">
+                                <span>Confidence Score</span>
+                                <span id="confidence-value" class="cf-val">0%</span>
+                            </div>
+                            <div class="cf-bar-bg">
+                                <div id="confidence-bar" class="cf-bar-fill"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="medical-info-block custom-scrollbar">
+                            <div class="info-group">
+                                <h5><i class="fa-solid fa-book-medical"></i> Analisis Jaringan</h5>
+                                <p id="tumor-description">Deskripsi rinci mengenai klasifikasi tersebut.</p>
+                            </div>
+                            <div class="info-group mt-3">
+                                <h5><i class="fa-solid fa-user-doctor"></i> Rekomendasi Klinis</h5>
+                                <p id="tumor-recommendation">Tindakan lanjutan yang disarankan.</p>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-secondary w-100 mt-auto" id="btn-reset">
+                            <i class="fa-solid fa-arrows-rotate"></i> Reset Panel Pemindai
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script Libraries -->
+    <!-- particles.js for Neural Network Background -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
